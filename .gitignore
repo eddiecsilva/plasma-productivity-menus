@@ -32,4 +32,8 @@ Thumbs.db
 
 # Opencode
 .opencode/
-opencode.json
+
+# Config files
+*.json
+!package.json
+!package-lock.json
