@@ -6,18 +6,18 @@ Script for re-encoding videos using NVIDIA GPU H.265 encoder.
 
 ## 📌 Overview
 
-**What it does:** Converts videos to H.265 (HEVC) format using NVIDIA NVENC hardware acceleration.
+**What it does:** Converts videos to H.265 (HEVC) format using NVIDIA NVENC hardware encoder.
 
 **When to use:**
 - 4K/8K files requiring compression
-- Limited storage (H.265 is 50% smaller than H.264)
+- Limited storage space (H.265 is 50% smaller than H.264)
 - NVIDIA GPU available
 
 **Input formats:**
 - MP4, MOV, MKV, AVI, WebM
 
 **Output format:**
-- MP4 (H.265/HEVC, AAC audio)
+- MP4 (H.265/HEVC, AAC)
 
 ---
 
@@ -55,26 +55,26 @@ ffmpeg -hide_banner -i "$input" \
   -y "$output"
 ```
 
-### Parameter Explanation
+### Parameters Explained
 
 | Parameter | Value | Meaning |
 |-----------|-------|---------|
-| `-c:v hevc_nvenc` | — | Selects H.265 encoder from GPU |
+| `-c:v hevc_nvenc` | — | Selects GPU H.265 encoder |
 | `-preset medium` | — | Quality/speed trade-off |
-| `-crf 28` | — | Quality (28 = default, range 18-51) |
+| `-crf 28` | — | Quality (28 = default, 18-51 range) |
 | `-c:a aac` | — | AAC audio codec |
 | `-b:a 128k` | — | Audio bitrate |
 | `-movflags +faststart` | — | Optimized for streaming |
-| `-y` | — | Overwrite without prompt |
+| `-y` | — | Overwrite without prompting |
 
 ### CRF Values
 
 | CRF | Quality | Size | Use Case |
 |-----|---------|------|----------|
 | 18 | Excellent | Large | Mastering, backup |
-| 23 | Very Good | Medium | Main file |
+| 23 | Very good | Medium | Main archive file |
 | 28 | Good | Small | Web, streaming |
-| 32 | Acceptable | Very Small | Thumbnails, previews |
+| 32 | Acceptable | Very small | Thumbnails, previews |
 
 ---
 
@@ -82,7 +82,7 @@ ffmpeg -hide_banner -i "$input" \
 
 ### Adjust Quality vs Speed
 
-Modify parameters in script (edit `encode-video-h265.sh`):
+Add parameters to the script (edit `encode-video-h265.sh`):
 
 ```bash
 # For maximum quality
@@ -114,7 +114,7 @@ hevc_nvenc -preset medium -crf 28 -b:v 0
 # Low AAC (mobile)
 -c:a aac -b:a 64k
 
-# AAC lossless
+# Lossless AAC
 -c:a aac -b:a 320k
 ```
 
@@ -131,7 +131,7 @@ hevc_nvenc -preset medium -crf 28 -b:v 0
 | MKV | ✅ |
 | AVI | ✅ |
 | WebM | ✅ |
-| RAW (CR3, R3D) | ❌ (convert first) |
+| RAW (CR3, R3D) | ❌ (requires conversion first) |
 
 ### Player Compatibility
 
@@ -140,7 +140,7 @@ hevc_nvenc -preset medium -crf 28 -b:v 0
 | VLC | ✅ |
 | MPV | ✅ |
 | IINA (macOS) | ✅ |
-| QuickTime | ❌ (needs codec) |
+| QuickTime | ❌ (requires codec) |
 | Windows Media Player | ❌ |
 
 **Recommendation:** Use players with built-in H.265 codec (VLC, MPV).
@@ -161,13 +161,13 @@ nvidia-smi
 # Check encoders
 ffmpeg -hide_banner -encoders | grep hevc_nvenc
 
-# If not found, install full driver
+# If not present, install full driver
 sudo apt install nvidia-driver-535
 ```
 
 ### Error: "CUDA initialization failed"
 
-**Cause:** GPU overheating or corrupted driver
+**Cause:** GPU overheated or corrupted driver
 
 **Solution:**
 ```bash
@@ -180,7 +180,7 @@ sudo systemctl restart gdm
 
 ### Output file won't open
 
-**Cause:** Incompatible player codec
+**Cause:** Player codec incompatibility
 
 **Solution:**
 ```bash
@@ -196,7 +196,7 @@ ffprobe output.mp4 | grep codec
 
 ## 📊 Quick Benchmark
 
-### 4K 60fps (1 minute)
+### 4K 60fps (1 min)
 
 | Codec | Time | Size |
 |-------|------|------|
@@ -263,8 +263,8 @@ ffmpeg -i output.mp4 2>&1 | grep time
 ### Roadmap
 - [ ] Customizable parameters via CLI
 - [ ] Multiple audio codec support
-- [ ] Quality control GUI integration
-- [ ] Color profile (Rec. 709 vs P3)
+- [ ] GUI quality control integration
+- [ ] Color profile support (Rec. 709 vs P3)
 
 ---
 
