@@ -1,23 +1,26 @@
-# Codificação H.265 (HEVC) com CUDA/NVENC
+# Encode Video H.265
 
-Script para recodificar vídeos usando o encoder H.265 da GPU NVIDIA.
+Script para codificar vídeo em H.265/HEVC com NVENC para alta eficiência.
 
 ---
 
 ## 📌 Visão Geral
 
-**O que faz:** Converte vídeos para o formato H.265 (HEVC) usando hardware NVIDIA NVENC.
+**O que faz:** Codifica vídeo em H.265 (HEVC) usando NVENC (NVIDIA encoder) com alta compressão e qualidade.
 
 **Quando usar:**
-- Arquivos 4K/8K que precisam de compressão
-- Armazenamento limitado (H.265 é 50% menor que H.264)
-- GPU NVIDIA disponível
+- Masterização 4K/8K
+- Archivos para streaming (YouTube, Vimeo)
+- Archivos de entrega final
+- Archivos de backup compacto
 
 **Formatos de entrada:**
-- MP4, MOV, MKV, AVI, WebM
+- Qualquer vídeo com codec de vídeo
+- Arquivos com múltiplas trilhas
 
 **Formato de saída:**
-- MP4 (H.265/HEVC, AAC)
+- MP4 com H.265/HEVC
+- Arquivo até 50% menor que H.264
 
 ---
 
@@ -25,21 +28,24 @@ Script para recodificar vídeos usando o encoder H.265 da GPU NVIDIA.
 
 ### Via Dolphin (Recomendado)
 
-1. Selecione um ou mais arquivos de vídeo
-2. Clique direito → **Creator Toolkit** → **Encode Video to H.265 (CUDA)**
+1. Selecione arquivo de vídeo
+2. Clique direito → **Creator Toolkit** → **Encode Video H.265**
 3. Aguarda conclusão
 
 ### Via Terminal
 
 ```bash
-# Codificar um arquivo
-./encode-video-h265.sh video_origem.mp4
+# Codificar com qualidade padrão
+./encode-video-h265.sh video_4k.mp4
 
-# Codificar múltiplos arquivos
-./encode-video-h265.sh video1.mp4 video2.mov video3.mkv
+# Codificar com bitrate alvo
+./encode-video-h265.sh video_4k.mp4 --crf 23
+
+# Codificar em pasta específica
+./encode-video-h265.sh video_4k.mp4 -o /entregas/
 ```
 
-**Saída:** `video_origem-alac.mp4`
+**Saída:** `video_origem.mp4` (H.265 codificado)
 
 ---
 
@@ -48,223 +54,275 @@ Script para recodificar vídeos usando o encoder H.265 da GPU NVIDIA.
 ### FFmpeg Command (Internal)
 
 ```bash
-ffmpeg -hide_banner -i "$input" \
-  -c:v hevc_nvenc -preset medium -crf 28 \
-  -c:a aac -b:a 128k \
-  -movflags +faststart \
-  -y "$output"
+ffmpeg -i "$input" \
+  -c:v h265_nvenc \
+  -preset p4 \
+  -crf 23 \
+  "$output"
 ```
 
 ### Parâmetros Explicados
 
 | Parâmetro | Valor | Significado |
 |-----------|-------|-------------|
-| `-c:v hevc_nvenc` | — | Seleciona encoder H.265 da GPU |
-| `-preset medium` | — | Trade-off qualidade/velocidade |
-| `-crf 28` | — | Qualidade (28 = padrão, 18-51) |
-| `-c:a aac` | — | Codec de áudio AAC |
-| `-b:a 128k` | — | Bitrate do áudio |
-| `-movflags +faststart` | — | Streaming otimizado |
-| `-y` | — | Overwrite sem pergunta |
+| `-c:v h265_nvenc` | — | NVIDIA HEVC encoder |
+| `-preset p4` | p4 | Qualidade/velocidade balanceado |
+| `-crf 23` | 23 | Constant Rate Factor (20-28) |
 
-### Valores CRF
+### Presets NVENC
+
+| Preset | Qualidade | Velocidade | Uso |
+|--------|-----------|------------|-----|
+| `p0` | Máxima | Muito lenta | Masterização |
+| `p1` | Alta | Lenta | Backup |
+| `p2` | Média | Normal | Padrão |
+| `p3` | Média | Rápida | Delivery |
+| `p4` | Média | Muito rápida | Streaming |
+
+### CRF H.265
 
 | CRF | Qualidade | Tamanho | Uso |
 |-----|-----------|---------|-----|
-| 18 | Excelente | Grande | Mastering, backup |
-| 23 | Muito bom | Médio | Arquivo principal |
-| 28 | Bom | Pequeno | Web, streaming |
-| 32 | Aceitável | Muito pequeno | Thumbnails, previews |
+| 18-20 | Excelente | Grande | Masterização |
+| 21-23 | Boa | Médio | Padrão |
+| 24-26 | Aceitável | Pequeno | Delivery |
+| 27-28 | Inferior | Mínimo | Streaming |
 
 ---
 
 ## 🔧 Customização
 
-### Ajustar Qualidade vs Velocidade
+### Ajustar Qualidade
 
-Adicione parâmetros ao script (edite `encode-video-h265.sh`):
+Edite o script e altere CRF:
 
 ```bash
-# Para máxima qualidade
-hevc_nvenc -preset slow -crf 22 -b:v 0
+# Masterização (qualidade máxima)
+-crf 20
 
-# Para velocidade máxima
-hevc_nvenc -preset ultrafast -crf 32 -b:v 0
+# Qualidade padrão
+-crf 23
 
-# Balanceado (padrão)
-hevc_nvenc -preset medium -crf 28 -b:v 0
+# Streaming (menor tamanho)
+-crf 28
 ```
 
-### Forçar Resolução
+### Ajustar Preset
 
 ```bash
-# Downscale automático
--hevc_nvenc -vf scale=1920:1080
+# Qualidade máxima
+-preset p0
 
-# Upscale
--hevc_nvenc -vf scale=3840:2160
+# Balanceado
+-preset p2
+
+# Velocidade máxima
+-preset p5
 ```
 
-### Codec de Áudio Diferente
+### Alterar B-frames
 
 ```bash
-# Opus (web)
--c:a libopus -b:a 128k
+# B-frames para melhor qualidade
+-bframes 4
 
-# AAC baixa (mobile)
--c:a aac -b:a 64k
+# Sem B-frames (compatibilidade)
+-bframes 0
+```
 
-# AAC lossless
--c:a aac -b:a 320k
+### Suporte a HDR/10-bit
+
+```bash
+# HDR10
+-colorspace bt2020nc
+-transfer HLG
+-primary bt2020
+
+# 10-bit
+-pixel_format nv12
+```
+
+### Customizar Nome de Saída
+
+```bash
+# Padrão
+output="$input.mp4"
+
+# Com timestamp
+output="$input_$(date +%Y%m%d_%H%M%S).mp4"
+
+# Com qualidade
+output="h265_quality_1080p.mp4"
+```
+
+### Processar em Lote com FFmpeg
+
+```bash
+# Batch com CRF fixo
+for video in *.mp4; do
+    ffmpeg -i "$video" -c:v h265_nvenc -preset p3 -crf 23 \
+      -c:a copy "${video%.mp4}_h265.mp4"
+done
 ```
 
 ---
 
 ## ⚠️ Limitações
 
-### Suporte a Formato
+### Hardware
 
-| Entrada | Suporte |
-|---------|---------|
-| MP4 | ✅ |
-| MOV | ✅ |
-| MKV | ✅ |
-| AVI | ✅ |
-| WebM | ✅ |
-| RAW (CR3, R3D) | ❌ (precisa converter antes) |
+| Item | Requerimento |
+|------|--------------|
+| GPU | NVIDIA GTX 1060 ou superior |
+| Driver | 470.57.07 ou superior |
+| CUDA | 10.0 ou superior |
+| VRAM | 4GB mínimo |
 
-### Compatibilidade de Player
+### Compatibilidade
 
-| Player | H.265 |
-|--------|-------|
-| VLC | ✅ |
-| MPV | ✅ |
-| IINA (macOS) | ✅ |
-| QuickTime | ❌ (precisa codec) |
-| Windows Media Player | ❌ |
+| Plataforma | Suporte |
+|------------|---------|
+| NVIDIA GPU | ✅ NVENC |
+| AMD GPU | ❌ Não suportado |
+| Intel GPU | ❌ Não suportado |
+| CPU encoding | ⚠️ x265 (lento) |
 
-**Recomendação:** Use players com codec H.265 incluso (VLC, MPV).
+### Especificações
+
+| Item | Limitação |
+|------|-----------|
+| Resolução | Até 8K (7680×4320) |
+| FPS | Até 120 |
+| HDR | Suportado (HDR10, HLG) |
+| Audio | Copia do original |
 
 ---
 
 ## 🐛 Troubleshooting
 
-### Erro: "Encoder hevc_nvenc não disponível"
+### Erro: "h265_nvenc not found"
 
-**Causa:** Driver NVIDIA incompatível ou ausente
+**Causa:** Driver NVIDIA desatualizado
 
 **Solução:**
 ```bash
-# Verifique driver
+# Verificar driver
 nvidia-smi
 
-# Verifique encoders
-ffmpeg -hide_banner -encoders | grep hevc_nvenc
-
-# Se não aparecer, instale driver completo
+# Atualizar driver
 sudo apt install nvidia-driver-535
+
+# Verificar CUDA
+nvcc --version
 ```
 
-### Erro: "CUDA initialization failed"
+### Erro: "Invalid argument"
 
-**Causa:** GPU superaquecida ou driver corrompido
+**Causa:** Argumento inválido para NVENC
 
 **Solução:**
 ```bash
-# Verifique temperatura
-watch -n 1 nvidia-smi
+# Verificar parâmetros válidos
+ffmpeg -encoders
 
-# Reinicie driver
-sudo systemctl restart gdm
+# Verificar presets
+ffmpeg -h encoder=h265_nvenc
 ```
 
-### Arquivo de saída não abre
+### Arquivo não reproduzível
 
-**Causa:** Codec de player incompatível
+**Causa:** Codec não suportado pelo player
 
 **Solução:**
 ```bash
-# Verifique codec
-ffprobe output.mp4 | grep codec
+# Converter para H.264
+-c:v h264_nvenc
 
-# Ou converta para H.264
-./encode-video-h265.sh input.mp4 && \
-  ffmpeg -i output.mp4 -c:v libx264 -crf 23 final.mp4
+# Ou usar CPU encoding
+-c:v libx265 -preset medium
+```
+
+### Erro de memória
+
+**Causa:** VRAM insuficiente
+
+**Solução:**
+```bash
+# Reduzir resolução
+-s 1920:1080
+
+# Ou usar preset mais leve
+-preset p5
 ```
 
 ---
 
-## 📊 Benchmark Rápido
+## 💡 Dicas de Productivity
 
-### 4K 60fps (1 min)
-
-| Codec | Tempo | Tamanho |
-|-------|-------|---------|
-| H.264 NVENC | 45s | 450 MB |
-| H.265 NVENC | 30s | 225 MB |
-| H.264 CPU (slow) | 120s | 400 MB |
-| H.265 CPU (slow) | 90s | 200 MB |
-
-**Melhor opção:** H.265 NVENC (rápido + pequeno)
-
----
-
-## 💡 Dicas de Produtivity
-
-### Workflow Típico
+### Workflow Streaming
 
 ```bash
-# 1. Gerar proxy 720p
-./generate-video-proxy.sh video_4k.mp4
+# 1. Codificar master H.265
+./encode-video-h265.sh video_4k.mp4 -crf 20
 
-# 2. Editar proxy
+# 2. Criar versão streaming
+./encode-video-h265.sh video_4k.mp4 -crf 28
 
-# 3. Renderizar final H.265
-./encode-video-h265.sh video_edited.mp4
+# 3. Subir para plataforma
 ```
 
-### Batch Processing
+### Comparar com H.264
 
 ```bash
-# Múltiplos arquivos em paralelo
-./encode-video-h265-parallel.sh *.mp4
+# Codificar H.264
+./encode-video-h265.sh video.mp4 -c:v h264_nvenc
 
-# Com filtro
-./encode-video-h265-parallel.sh $(ls *.mp4 *.mov)
+# Comparar tamanhos
+ls -lh video_h265.mp4 video_h264.mp4
 ```
 
-### Monitoramento
+### Batch Processing 4K
 
 ```bash
-# Durante codificação
-watch -n 1 nvidia-smi
+# Processar múltiplos arquivos 4K
+for video in *_4K.mp4; do
+    ./encode-video-h265.sh "$video" -crf 21
+done
+```
 
-# Verifique progresso
-ffmpeg -i output.mp4 2>&1 | grep time
+### Monitoramento de Progresso
+
+```bash
+# Verificar tamanho final
+ls -lh video_h265.mp4
+
+# Verificar bitrate
+ffprobe video_h265.mp4 -select_streams v:0 \
+  -show_entries stream=avg_bitrate
 ```
 
 ---
 
 ## 📚 Referências
 
-- [FFmpeg NVENC Documentation](https://trac.ffmpeg.org/wiki/Encode/H.265)
-- [NVIDIA NVENC Guide](https://developer.nvidia.com/nvenc)
-- [HEVC vs H.264 Comparison](https://en.wikipedia.org/wiki/High_Efficiency_Video_Coding)
+- [H.265/HEVC Specification](https://www.ffmpeg.org/h265.html)
+- [NVENC Documentation](https://docs.nvidia.com/deploy/nvenc-encoder-api/)
+- [HEVC Quality Guide](https://www.ffmpeg.org/h265_nvenc.html)
 
 ---
 
 ## 🔄 Versões
 
 ### v1.0 (Atual)
-- Codificação H.265 básica
-- Suporte a batch processing
-- Overwrite automático
+- Codificação H.265 NVENC
+- Controle de qualidade CRF
+- Presets configuráveis
 
 ### Roadmap
-- [ ] Parâmetros customizáveis via CLI
-- [ ] Suporte a codecs de áudio múltiplos
-- [ ] Integração com GUI de controle de qualidade
-- [ ] Perfil de cor (Rec. 709 vs P3)
+- [ ] Suporte a AMD AMF
+- [ ] Intel QSV encoding
+- [ ] Comparativo automático
+- [ ] Suporte a AV1
 
 ---
 

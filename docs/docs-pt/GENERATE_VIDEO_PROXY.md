@@ -1,282 +1,347 @@
-# Geração de Vídeo Proxy
+# Generate Video Proxy
 
-Script para criar arquivos proxy de baixa resolução para edição suave.
+Script para gerar arquivos proxy (proxy files) de baixa resolucao para edicao fluida em NLEs.
 
 ---
 
-## 📌 Visão Geral
+## 📌 Visao Geral
 
-**O que faz:** Cria cópias de vídeo com resolução reduzida para edição fluida em softwares de pós-produção.
+**O que faz:** Gera arquivos proxy de baixa resolucao a partir de videos de alta qualidade para edicao fluida em sistemas com hardware limitado.
 
 **Quando usar:**
-- Vídeos 4K/8K que travam o software de edição
-- Arquivos de tiro RAW (Arri, RED, Alexa)
-- Workflows com múltiplos clipes longos
-- Computadores com RAM limitada
+- Arquivos 4K/8K em sistemas limitados
+- Arquivos grandes sem SSD rapido
+- Arquivos para multiplas utilizadores
+- Arquivos de preview
+- Arquivos para colaboracao remota
 
-**Benefícios:**
-- 10-50x menor consumo de RAM
-- Edição 5-10x mais rápida
-- Menor aquecimento do sistema
+**Formatos de entrada:**
+- MP4, MOV, MKV, AVI, WVM
+- Qualquer video HD/4K/8K
+
+**Formato de saida:**
+- MP4 proxy 720p/1080p
+- Pasta 'proxy/' no mesmo diretorio
 
 ---
 
-## 🚀 Uso Básico
+## 🚀 Uso Basico
 
 ### Via Dolphin (Recomendado)
 
-1. Selecione um ou mais arquivos de vídeo
-2. Clique direito → **Creator Toolkit** → **Generate Video Proxy**
-3. Aguarda conclusão
+1. Selecione arquivo de video
+2. Clique direito → Creator Toolkit → Generate Video Proxy
+3. Aguarda conclusao
 
 ### Via Terminal
 
 ```bash
-# Gerar proxy para um arquivo
+# Gerar proxy padrao (720p)
 ./generate-video-proxy.sh video_4k.mp4
 
-# Gerar múltiplos proxies
-./generate-video-proxy.sh take1.mp4 take2.mov take3.mkv
+# Gerar proxy 1080p
+./generate-video-proxy.sh video_4k.mp4 -r 1080
+
+# Gerar proxy customizado
+./generate-video-proxy.sh video_4k.mp4 -r 480 -crf 28
 ```
 
-**Saída:** `video_720p.mp4` (resolução reduzida)
+**Saida:** `proxy/video_proxy.mp4` (720p ou customizado)
 
 ---
 
-## ⚙️ Configurações Padrão
+## ⚙️ Parametros Tecnicos
 
-### Resolução
+### FFmpeg Command (Internal)
 
-| Entrada | Proxy | Redução |
-|---------|-------|---------|
-| 4K (3840×2160) | 1080p (1920×1080) | 4x menor |
-| 4K (3840×2160) | 720p (1280×720) | 16x menor |
-| 8K (7680×4320) | 4K (3840×2160) | 4x menor |
-| 1080p (1920×1080) | 720p (1280×720) | 4x menor |
+```bash
+ffmpeg -i "$input" \
+  -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" \
+  -c:v libx264 \
+  -preset ultrafast \
+  -crf 28 \
+  "$output"
+```
 
-### Taxa de Quadros
+### Parâmetros Explicados
 
-| Entrada | Proxy |
-|---------|-------|
-| 60fps | 30fps |
-| 50fps | 25fps |
-| 30fps | 30fps |
-| 24fps | 24fps |
+| Parâmetro | Valor | Significado |
+|-----------|-------|-------------|
+| `-vf scale` | — | Reduz resolucao |
+| `trunc(iw/2)*2` | — | Reduz largura 50% |
+| `-c:v libx264` | — | Codec H.264 rapido |
+| `-preset ultrafast` | — | Velocidade maxima |
+| `-crf 28` | 28 | Qualidade baixa para tamanho |
 
-### Codec
+### Resolucoes de Proxy
 
-- **Formato:** MP4
-- **Codec:** H.264 (compatibilidade máxima)
-- **Bitrate:** 10Mbps (padrão)
-- **Áudio:** AAC 128kbps
+| Tipo | Resolucao | Reducao | Uso |
+|------|-----------|---------|-----|
+| 720p (padrao) | 1280×720 | 4K→720p | Padrao |
+| 1080p | 1920×1080 | 4K→1080p | Sistemas medios |
+| 480p | 854×480 | 4K→480p | Sistemas limitados |
+| Custom | Custom | Custom | Necessidade especifica |
+
+### Presets de Performance
+
+| Preset | Qualidade | Velocidade | Uso |
+|--------|-----------|------------|-----|
+| `ultrafast` (padrao) | Baixa | Maxima | Proxy |
+| `fast` | Media | Alta | Proxy |
+| `medium` | Media | Media | Preview |
+| `slow` | Alta | Lenta | Master |
+
+### Especificacoes Tecnicas
+
+| Propriedade | Valor |
+|-------------|-------|
+| Codec | H.264 (libx264) |
+| Preset | ultrafast |
+| CRF | 28 (baixa qualidade) |
+| Audio | Copia ou downsample |
 
 ---
 
-## 🔧 Customização
+## 🔧 Customizacao
 
-### Ajustar Resolução
+### Ajustar Resolucao
 
-Edite `generate-video-proxy.sh`:
+Edite o script e altere a escala:
 
 ```bash
-# Resolução máxima do proxy
-MAX_WIDTH=1920  # 1080p
-MAX_HEIGHT=1080
+# Reducao 50% (padrao)
+scale=trunc(iw/2)*2:trunc(ih/2)*2
 
-# Ou 720p
-MAX_WIDTH=1280
-MAX_HEIGHT=720
+# Reducao 66% (1080p de 4K)
+scale=trunc(iw*2/3)*2:trunc(ih*2/3)*2
+
+# Reducao 75% (480p de 4K)
+scale=trunc(iw*3/4)*2:trunc(ih*3/4)*2
 ```
 
-### Ajustar Bitrate
+### Mudar Codec
 
 ```bash
-# Mais qualidade
--c:v libx264 -crf 20
+# H.264 padrao
+-c:v libx264
 
-# Mais compacto
--c:v libx264 -crf 28
+# H.265 (menor, mas mais lento)
+-c:v h265_nvenc
+
+# Prores (para Apple)
+-c:v libx265
 ```
 
-### Forçar Taxa de Quadros
+### Ajustar Preset
 
 ```bash
-# Sem redução de FPS
--r:v 0
+# Velocidade maxima (padrao)
+-preset ultrafast
 
-# Forçar 30fps independentemente
--r:v 30
+# Balanceado
+-preset fast
+
+# Qualidade melhor
+-preset medium
 ```
 
-### Output Folder Personalizado
+### Ajustar CRF
 
 ```bash
-# Padrão: pasta do vídeo original
-# Customizado:
-mkdir -p "$PROXY_FOLDER"
+# Qualidade proxy (padrao)
+-crf 28
+
+# Qualidade preview
+-crf 23
+
+# Qualidade master
+-crf 18
 ```
 
----
-
-## 📊 Exemplos de Redução
-
-### 4K 60fps → 1080p 30fps
-
-| Parâmetro | Original | Proxy | Redução |
-|-----------|----------|-------|---------|
-| Resolução | 3840×2160 | 1920×1080 | 4x |
-| FPS | 60 | 30 | 2x |
-| Bitrate | 100Mbps | 10Mbps | 10x |
-| **Total** | | | **80x menor** |
-
-### 8K RAW → 4K Proxy
-
-| Parâmetro | Original (RED) | Proxy (MP4) | Redução |
-|-----------|----------------|-------------|---------|
-| Resolução | 8192×4320 | 3840×2160 | 4x |
-| Formato | RAW (32bit) | H.264 (8bit) | 32x |
-| **Total** | | | **128x menor** |
-
----
-
-## 🔄 Workflows Comuns
-
-### Workflow 1: Documentário 4K
+### Downsample Audio
 
 ```bash
-# 1. Importar 4K no software de edição
-# 2. Gerar proxies 720p
-./generate-video-proxy-parallel.sh *.mp4
+# Reduzir sample rate
+-ar 44100
 
-# 3. Editar com proxies (1080 RAM → 180 RAM)
+# Mono para reduzir
+-ac 1
 
-# 4. Exportar final 4K (renderização)
+# Copia do original
+-c:a copy
 ```
 
-### Workflow 2: Gravação de Produto
+### Organizar por Resolucao
 
 ```bash
-# 1. Gerar proxy 720p (edição rápida)
-./generate-video-proxy.sh product_4k.mp4
-
-# 2. Editar em 1080p
-
-# 3. Renderizar final 4K
-./encode-video-h265.sh product_final.mp4
+# Organizar por resolucao de entrada
+mkdir proxy_4k
+mkdir proxy_1080p
+mkdir proxy_720p
 ```
 
-### Workflow 3: Múltiplos Takes
+### Processar em Lote com FFmpeg
 
 ```bash
-# 1. Gerar proxy para todos os takes
-./generate-video-proxy-parallel.sh take_*.mp4
-
-# 2. Selecionar takes no editor
-# 3. Gerar novo proxy do editado
-./generate-video-proxy.sh edited_sequence.mp4
-
-# 4. Renderizar final
+# Batch proxy generation
+for video in *.mp4; do
+    ffmpeg -i "$video" \
+      -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" \
+      -c:v libx264 -preset ultrafast -crf 28 \
+      -c:a copy \
+      "${video%.mp4}_proxy.mp4"
+done
 ```
 
 ---
 
-## ⚠️ Considerações
+## ⚠️ Limitacoes
 
-### Quando NÃO Usar Proxies
+### Qualidade
 
-❌ **Não usar quando:**
-- Vídeos já 720p ou menor
-- Sistema com 32GB+ RAM
-- Software com aceleração de hardware
-- Gravação final (mastering)
-- Motion muito rápido (action, sports)
+| Item | Limitacao |
+|------|-----------|
+| Resolucao | Maximo 720p (padrao) |
+| Qualidade | Baixa para tamanho |
+| Artefatos | Possiveis em cenas complexas |
+| HDR | Downsample para SDR |
+| 10-bit | Downsample para 8-bit |
 
-### Perda de Qualidade
+### Performance
 
-**Proxy → Renderização:**
-- Proxy 720p → Final 4K: **Sem perda** (renderização usa original)
-- Proxy → Exportação direta: **Perda de qualidade**
+| Item | Limitacao |
+|------|-----------|
+| Velocidade | Muito rapida |
+| Storage | Baixo uso |
+| RAM | Baixo consumo |
 
-**Sempre renderize a partir do original, não do proxy!**
+### Sistema
+
+| Item | Limitacao |
+|------|-----------|
+| CPU | Qualquer CPU |
+| GPU | Nao requerido |
+| RAM | 512MB minimo |
 
 ---
 
 ## 🐛 Troubleshooting
 
-### Arquivo proxy não abre no editor
+### Proxy muito pequeno
 
-**Causa:** Codec incompatível
+**Causa:** CRF muito alto ou preset muito rapido
 
-**Solução:**
+**Solucao:**
 ```bash
-# Verifique codec
-ffprobe proxy.mp4 | grep codec
+# Aumentar qualidade
+-crf 23
 
-# Converta para formato do editor
-ffmpeg -i proxy.mp4 -c:v libx264 -crf 23 proxy_v2.mp4
+# Ou usar preset mais lento
+-preset fast
 ```
 
-### Proxy muito lento
+### Proxy nao reproduzivel
 
-**Causa:** Bitrate alto ou resolução inadequada
+**Causa:** Codec ou parametro invalido
 
-**Solução:**
+**Solucao:**
 ```bash
-# Reduza bitrate
--c:v libx264 -crf 28
+# Verificar parametros
+ffprobe proxy_video.mp4
 
-# Ou reduza resolução
--scale 1280:720
+# Converter com parametros padrao
+ffmpeg -i input.mp4 -c:v libx264 -crf 23 proxy.mp4
 ```
 
-### Múltiplos proxies falham
+### Proxy com artefatos visuais
 
-**Causa:** Memória insuficiente
+**Causa:** Reducao excessiva ou cena complexa
 
-**Solução:**
+**Solucao:**
 ```bash
-# Reduza paralelismo
-# De: -j 4
-# Para: -j 1 ou -j 2
+# Usar H.265 para melhor compressao
+-c:v h265_nvenc
+
+# Ou aumentar resolucao
+scale=trunc(iw*3/4)*2:trunc(ih*3/4)*2
 ```
 
 ---
 
-## 📝 Exemplo de Uso no Dolphin
+## 💡 Dicas de Productivity
 
-1. **Selecione 5 vídeos 4K** (30GB total)
-2. **Clique direito** → **Creator Toolkit**
-3. Escolha **Generate Video Proxy**
-4. **Aguarde** (5-10 minutos)
+### Workflow Proxy (4K→720p)
 
-**Resultado:**
-- 5 arquivos 720p (800MB total)
-- 39x menor armazenamento
-- 40x menos RAM em uso
+```bash
+# 1. Gerar proxy
+./generate-video-proxy.sh video_4k.mp4
+
+# 2. Editar com proxy
+# (Edicao fluida em NLE)
+
+# 3. Gerar proxy novamente para 1080p
+./generate-video-proxy.sh video_4k.mp4 -r 1080
+
+# 4. Editar com melhor qualidade
+# 5. Renderizar master original
+```
+
+### Workflow Proxy/Original
+
+```bash
+# 1. Gerar proxy
+./generate-video-proxy.sh video_4k.mp4
+
+# 2. Editar com proxy em Premiere/Davinci
+# 3. Linkar para original na renderizacao
+# 4. Exportar master em qualidade maxima
+```
+
+### Comparar Tamanhos
+
+```bash
+# Original
+ls -lh video_4k.mp4
+
+# Proxy
+ls -lh proxy/video_proxy.mp4
+
+# Reducao
+echo "Reducao: $(ls -lh video_4k.mp4 | awk '{print $5}') → $(ls -lh proxy/video_proxy.mp4 | awk '{print $5}')"
+```
+
+### Batch Processing
+
+```bash
+# Gerar proxy para todos os videos
+for video in *_4K.mp4; do
+    ./generate-video-proxy.sh "$video"
+done
+```
 
 ---
 
-## 📚 Referências
+## 📚 Referencias
 
-- [Proxy Workflow Best Practices](https://www.blackmagicdesign.com/support/articles/10661)
-- [DaVinci Resolve Proxy Guide](https://www.blackmagicdesign.com/support/articles/10952)
-- [Premiere Pro Proxies](https://helpx.adobe.com/premiere-pro/using/creating-and-managing-proxies.html)
+- [Video Proxy Workflow](https://www.filmage.co/video-proxy)
+- [FFmpeg Scaling Filters](https://ffmpeg.org/ffmpeg-filters.html#scale)
+- [NLE Proxy Systems](https://www.adobe.com/creativecloud/premiere-pro/whats-new/premiere-pro-2024.html)
 
 ---
 
-## 🔄 Versões
+## 🔄 Versoes
 
 ### v1.0 (Atual)
-- Geração proxy 720p/1080p
-- Paralelismo automático
-- Detecção automática de resolução
+- Geracao de proxy H.264
+- Resolucoes configuraveis
+- Workflow automatico
 
 ### Roadmap
-- [ ] Presets de qualidade (low, medium, high)
-- [ ] Proxy de áudio (downsample)
-- [ ] Proxy de metadados (timecode, take info)
-- [ ] Auto-removal de proxies antigos
+- [ ] Proxy 1080p automatico
+- [ ] Proxy por NLE (Premiere, Davinci)
+- [ ] Workflow Proxy/Original
+- [ ] Proxy H.265 para melhor compressao
 
 ---
 
-*Última atualização: 2026-09-29*
+*Ultima atualizacao: 2026-09-29*

@@ -33,7 +33,13 @@ Thumbs.db
 # Opencode
 .opencode/
 
+# Scripts (rastreio de tokens)
+track_tokens.sh
+.opencode/hooks/wrapper.sh
+.opencode/hooks/on-exit.sh
+
 # Config files
 *.json
 !package.json
 !package-lock.json
+/projetos/codigos/plasma-productivity-menus/tokens.log

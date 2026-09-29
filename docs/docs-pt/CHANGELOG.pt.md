@@ -1,4 +1,4 @@
-# v1.3.3 - 2026-09-27
+# [CHANGELOG](../CHANGELOG.pt.md#v1.3.3) - 2026-09-27
 ## Resumo das mudanças
 - Adicionado `extract-audio-mp3.desktop` e `extract-audio-mp3.sh` para extração de MP3 com alta fidelidade (320kbps).
 
