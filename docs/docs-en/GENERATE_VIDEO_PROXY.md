@@ -1,23 +1,23 @@
 # Video Proxy Generation
 
-Script to create low-resolution proxy files for smooth editing.
+Script for creating low-resolution proxy files for smooth editing.
 
 ---
 
 ## 📌 Overview
 
-**What it does:** Creates copies of video with reduced resolution for fluid editing in post-production software.
+**What it does:** Creates video copies with reduced resolution for fluid editing in post-production software.
 
 **When to use:**
-- 4K/8K videos that freeze the editing software
+- 4K/8K videos that freeze editing software
 - RAW footage files (Arri, RED, Alexa)
 - Workflows with multiple long clips
-- Computers with limited RAM
+- Systems with limited RAM
 
 **Benefits:**
 - 10-50x lower RAM usage
 - 5-10x faster editing
-- Less system heating
+- Reduced system heat
 
 ---
 
@@ -112,7 +112,7 @@ MAX_HEIGHT=720
 
 ```bash
 # Default: original video folder
-# Customized:
+# Custom:
 mkdir -p "$PROXY_FOLDER"
 ```
 
@@ -153,7 +153,7 @@ mkdir -p "$PROXY_FOLDER"
 # 4. Export final 4K (rendering)
 ```
 
-### Workflow 2: Product Recording
+### Workflow 2: Product Shoot
 
 ```bash
 # 1. Generate 720p proxy (fast editing)
@@ -184,11 +184,11 @@ mkdir -p "$PROXY_FOLDER"
 
 ### When NOT to Use Proxies
 
-❌ **Do not use when:**
-- Videos already 720p or lower
+❌ **Don't use when:**
+- Videos already 720p or smaller
 - System with 32GB+ RAM
 - Software with hardware acceleration
-- Final recording (mastering)
+- Final output (mastering)
 - Very fast motion (action, sports)
 
 ### Quality Loss
@@ -197,13 +197,13 @@ mkdir -p "$PROXY_FOLDER"
 - Proxy 720p → Final 4K: **No loss** (rendering uses original)
 - Proxy → Direct export: **Quality loss**
 
-**Always render from the original, not the proxy!**
+**Always render from original, not from proxy!**
 
 ---
 
 ## 🐛 Troubleshooting
 
-### Proxy file won't open in editor
+### Proxy won't open in editor
 
 **Cause:** Incompatible codec
 
@@ -216,9 +216,9 @@ ffprobe proxy.mp4 | grep codec
 ffmpeg -i proxy.mp4 -c:v libx264 -crf 23 proxy_v2.mp4
 ```
 
-### Proxy is too slow
+### Proxy too slow
 
-**Cause:** High bitrate or inadequate resolution
+**Cause:** High bitrate or inappropriate resolution
 
 **Solution:**
 ```bash
@@ -244,13 +244,13 @@ ffmpeg -i proxy.mp4 -c:v libx264 -crf 23 proxy_v2.mp4
 
 ## 📝 Dolphin Usage Example
 
-1. **Select 5 videos 4K** (30GB total)
+1. **Select 5x 4K videos** (30GB total)
 2. **Right-click** → **Creator Toolkit**
 3. Choose **Generate Video Proxy**
 4. **Wait** (5-10 minutes)
 
 **Result:**
-- 5 files 720p (800MB total)
+- 5x 720p files (800MB total)
 - 39x smaller storage
 - 40x less RAM usage
 
