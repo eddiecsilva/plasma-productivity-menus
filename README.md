@@ -11,7 +11,6 @@
 
 Uma coleção de scripts de automação e menus de serviço projetada para otimizar fluxos de trabalho de pós-produção de vídeo e áudio. Este conjunto de ferramentas oferece recursos de alto desempenho para tarefas como geração de proxies, codificação de áudio e conversão de formato, integrando-se diretamente ao ambiente KDE Plasma.
 
-
 ### Sumário
 [Recursos](#recursos) · [Requisitos](#requisitos) · [Instalação](#instalação) · [Uso](#uso) · [Changelog](#changelog) · [Solução-de-problemas](#solução-de-problemas) · [Contribuição](#contribuição)
 
@@ -35,7 +34,6 @@ O Creator Toolkit adiciona ações personalizadas ao Dolphin usando scripts Shel
 | --- | --- | --- |
 | Conversão multicanal para estéreo | `convert-multichannel-to-stereo` | Converte áudio multicanal para estéreo. |
 | Codificação para ALAC | `encode-audio-alac` | Converte áudio para Apple Lossless Audio Codec. |
-| Codificação ALAC em paralelo | `encode-audio-alac-parallel` | Processa vários arquivos de áudio simultaneamente. |
 | Extração para MP3 | `extract-audio-mp3` | Extrai o áudio de vídeos em formato MP3. |
 | Extração para PCM | `extract-audio-pcm` | Extrai áudio sem compressão em PCM. |
 | Remoção de faixas de áudio | `remove-audio-tracks` | Remove faixas de áudio de arquivos de vídeo. |
@@ -52,7 +50,6 @@ nome-do-recurso.desktop
 | Função | Recurso | Utilidade |
 | --- | --- | --- |
 | Codificação H.265 com CUDA | `encode-video-h265` | Recodifica vídeos usando o encoder `hevc_nvenc` da NVIDIA. |
-| Codificação H.265 em paralelo | `encode-video-h265-parallel` | Processa vários vídeos simultaneamente. |
 | Geração de proxy | `generate-video-proxy` | Cria arquivos proxy para facilitar a edição. |
 | Exportação de quadros | `export-focus-frames` | Exporta quadros selecionados de vídeos. |
 
@@ -118,7 +115,7 @@ Reinicie o Dolphin após a instalação. Se os itens não aparecerem, reinicie t
 3. Clique com o botão direito.
 4. Escolha uma ação do Creator Toolkit.
 
-As funções com `parallel` podem iniciar vários processos simultaneamente. Isso aumenta o consumo de CPU, memória e, no caso de NVENC, recursos da GPU. Muitos processos concorrentes podem saturar o encoder e reduzir o desempenho.
+Com vários arquivos selecionados e GNU Parallel instalado, H.265, ALAC e proxy processam 2 arquivos por vez. Isso aumenta o consumo de CPU, memória e, no caso de NVENC, recursos da GPU. Muitos processos concorrentes podem saturar o encoder e reduzir o desempenho.
 
 ## Solução de problemas
 
@@ -153,7 +150,7 @@ command -v parallel
 Durante o debug, adicione `--keep` à linha `Exec` do arquivo `.desktop`. Isso mantém a janela aberta e permite visualizar mensagens do FFmpeg e erros:
 
 ```ini
-Exec=konsole --keep -e ~/.local/share/kio/servicemenus/encode-audio-alac-parallel.sh %F
+Exec=konsole --keep -e ~/.local/share/kio/servicemenus/encode-audio-alac.sh %F
 ```
 
 Remova a opção depois dos testes para retornar ao comportamento normal.

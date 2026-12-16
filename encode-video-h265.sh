@@ -1,5 +1,11 @@
 #!/bin/bash
 
+# Com vários arquivos e GNU Parallel instalado, processa 2 por vez.
+if [ "$#" -gt 1 ] && command -v parallel >/dev/null 2>&1; then
+  printf '%s\0' "$@" | parallel -0 -k --bar -j 2 "$0" {}
+  exit
+fi
+
 for f in "$@"; do
   ext="${f##*.}"
   echo "🔄 Recodificando vídeo para H265 (CUDA): $f"

@@ -282,10 +282,10 @@ Adicione à sua workflow:
 
 # 1. Gerar proxy
 cd "$1"
-~/plasma-productivity-menus/generate-video-proxy-parallel.sh *.mp4
+~/plasma-productivity-menus/generate-video-proxy.sh *.mp4
 
 # 2. Renderizar
-~/plasma-productivity-menus/encode-video-h265-parallel.sh *.mp4
+~/plasma-productivity-menus/encode-video-h265.sh *.mp4
 ```
 
 ---
@@ -304,9 +304,6 @@ cd "$1"
 # Verifique NVENC
 ffmpeg -hide_banner -encoders | grep hevc_nvenc
 
-# Reduza paralelismo
-# De: encode-video-h265-parallel.sh
-# Para: encode-video-h265.sh
 ```
 
 ### "Arquivo corrompido após codificação"
