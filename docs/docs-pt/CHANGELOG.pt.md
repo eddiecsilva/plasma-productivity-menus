@@ -1,3 +1,17 @@
+# v1.4.0 - 2026-12-16
+## Resumo das mudanças
+- Removidos os wrappers `*-parallel.sh` e seus `.desktop`. `encode-video-h265.sh`, `encode-audio-alac.sh` e `generate-video-proxy.sh` agora processam vários arquivos em paralelo (2 por vez) quando o GNU Parallel está instalado.
+- Restaurado `generate-video-proxy.sh`, do qual o menu de proxy depende.
+- Chamadas ao FFmpeg corrigidas: adicionado `-y` (sobrescrita) e erro explícito em caso de falha, em vez de imprimir "Finalizado".
+- Corrigidos os nomes de saída de `encode-video-h265.sh` e `encode-audio-alac.sh` (mantém a extensão original).
+- Corrigido `export-focus-frames.sh`, que não exportava quadros por causa de um filtro FFmpeg inválido. Removida a palavra "focus" do rótulo do menu e da documentação.
+- Corrigido `remove-audio-tracks.sh`: `sem-audio/` é criada ao lado de cada arquivo de entrada.
+- Corrigido `convert-png-to-jpeg-optimized`: a ação do menu não correspondia à sua seção, e cada arquivo era convertido duas vezes.
+- Identificadores de ação nos `.desktop` não usam mais `_`.
+- `extract-audio-mp3.sh` agora é executável no git.
+- README e documentação atualizados (`DOCS/` renomeado para `docs/`).
+- Histórico do git reescrito para remover `CLAUDE.md`, `AGENTS.md`, `CONTEXT.md`, `opencode.json`, `README-teste.md`, `README.pt-br.md` e `README.pt.md`.
+
 # [CHANGELOG](../CHANGELOG.pt.md#v1.3.3) - 2026-09-27
 ## Resumo das mudanças
 - Adicionado `extract-audio-mp3.desktop` e `extract-audio-mp3.sh` para extração de MP3 com alta fidelidade (320kbps).
