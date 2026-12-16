@@ -1,7 +1,7 @@
 #!/bin/bash
 for f in "$@"; do
-  dir_sem_audio="sem-audio"
-  mkdir -p "$dir_sem_audio"  # Cria pasta se não existir
+  dir_sem_audio="$(dirname "$f")/sem-audio"
+  mkdir -p "$dir_sem_audio"  # Cria pasta ao lado do arquivo de entrada
 
 
   base_name=$(basename "$f")
