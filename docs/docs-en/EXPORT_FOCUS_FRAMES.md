@@ -1,10 +1,10 @@
-# Export Focus Frames
+# Export Frames
 
 <!-- CHANGELOG: v1.3.4 - Added documentation -->
 
 ## Purpose
 
-Extract key frames from video footage to create focus reference strips for color grading, VFX, and editorial review.
+Extract key frames from video footage to create reference strips for color grading, VFX, and editorial review.
 
 ## Workflow Context
 
@@ -18,7 +18,7 @@ Used in:
 
 ```bash
 #!/bin/bash
-# Export focus frames from video
+# Export frames from video
 # Usage: ./export_focus_frames.sh <input> <output> [frame_count] [interval]
 ```
 
@@ -35,7 +35,7 @@ Used in:
 
 ```bash
 # Export 100 frames every 30 frames
-./export_focus_frames.sh "interview_final.mp4" "focus_frames/" 100 30
+./export_focus_frames.sh "interview_final.mp4" "stills/" 100 30
 
 # Export 50 frames from 4K footage
 ./export_focus_frames.sh "4k_footage.mov" "frames/" 50 60

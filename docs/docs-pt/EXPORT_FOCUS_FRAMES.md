@@ -1,4 +1,4 @@
-# Export Focus Frames
+# Export Frames
 
 Script para extrair frames focados de vídeo em intervalos regulares (todos os 2 segundos).
 
@@ -29,7 +29,7 @@ Script para extrair frames focados de vídeo em intervalos regulares (todos os 2
 ### Via Dolphin (Recomendado)
 
 1. Selecione arquivo de vídeo
-2. Clique direito → **Creator Toolkit** → **Export Focus Frames**
+2. Clique direito → **Creator Toolkit** → **Export Frames**
 3. Aguarda conclusão
 
 ### Via Terminal
