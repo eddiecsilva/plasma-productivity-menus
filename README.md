@@ -51,7 +51,7 @@ nome-do-recurso.desktop
 | --- | --- | --- |
 | Codificação H.265 com CUDA | `encode-video-h265` | Recodifica vídeos usando o encoder `hevc_nvenc` da NVIDIA. |
 | Geração de proxy | `generate-video-proxy` | Cria arquivos proxy para facilitar a edição. |
-| Exportação de quadros | `export-focus-frames` | Exporta quadros selecionados de vídeos. |
+| Exportação de quadros | `export-focus-frames` | Exporta 1 quadro a cada 2 segundos, em PNG. |
 
 ### 🖼️ Imagens
 

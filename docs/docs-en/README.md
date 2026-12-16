@@ -1,84 +1,26 @@
-# 🚀 Plasma Productivity Menus
-![Banner](../../img/project_thumb.png)
+# Plasma Productivity Menus — documentation (EN)
 
-**Service Menus** are context menu entries (right-click) in **Dolphin** (KDE Plasma file manager) that execute quick actions on files and folders. Perfect for automating repetitive tasks without opening additional apps!
+Context menu actions for **Dolphin** (KDE Plasma) for video, audio and image work. Each action is a `.desktop` file plus a script.
 
-## 💼 For Whom?
-Created for my professional routine in **content creation and digital marketing**:
-- Videos: lossless audio conversion (ALAC/PCM), lightweight proxy creation, multi-track to single-track merging
-- Audio: FLAC conversion, frame extraction
-- **Save hours** in batch processing!
+Português: [README.pt.md](../docs-pt/README.pt.md)
 
-## 📂 Files
+## Actions
 
-- **[export-focus-frames.desktop](export-focus-frames.desktop)** - Extract specific video frames. Use when you need frames useful for analysis or editing.
-- **[encode-audio-alac.desktop](encode-audio-alac.desktop)** - Batch FLAC conversion to ALAC/Other formats. Useful for converting FLAC audio files to ALAC or other formats.
-- **[encode-audio-alac-parallel.desktop](encode-audio-alac-parallel.desktop)** - Batch FLAC conversion to ALAC/Other formats in parallel.
-- **[convert-multichannel-to-stereo.desktop](convert-multichannel-to-stereo.desktop)** - Convert multi-channel audio to a single high-quality stereo track. Perfect for combining multiple audio tracks into one.
-- **[convert-multichannel-to-stereo.sh](convert-multichannel-to-stereo.sh)** - Multi-channel audio to single-track script. Ideal for processing multiple audio tracks into a single file.
-- **[convert-pcm-s24le.sh](convert-pcm-s24le.sh)** - PCM S24LE converter/optimizer. Use to optimize PCM S24LE audio files.
-- **[convert-png-to-jpeg-optimized.sh](convert-png-to-jpeg-optimized.sh)** - Convert PNG images to optimized JPEGs. Ideal for creating smaller, web-friendly images from PNG files.
-- **[create-project-structure.desktop](create-project-structure.desktop)** - Creates a basic project structure with standard files (README, .gitignore, etc.). Ideal for speeding up new project setup.
-- **[generate-video-proxy.desktop](generate-video-proxy.desktop)** - Create an optimized video proxy (1080p). Use to generate lighter video versions for editing.
-- **[generate-video-proxy-parallel.sh](generate-video-proxy-parallel.sh)** - Script for creating proxies in parallel.
-- **[encode-video-h265.desktop](encode-video-h265.desktop)** - Video encoding for H265 (CUDA).
-- **[encode-video-h265-parallel.desktop](encode-video-h265-parallel.desktop)** - Video encoding for H265 (CUDA - Parallel).
-- **[remove-audio-tracks.desktop](remove-audio-tracks.desktop)** - Remove audio tracks from video.
-- **[extract-audio-mp3.desktop](extract-audio-mp3.desktop)** - Extract video audio to MP3 with high fidelity (320kbps).
+| Menu action | Script | Docs |
+| --- | --- | --- |
+| Mix multichannel audio to stereo | `convert-multichannel-to-stereo.sh` | [CONVERT_MULTICHANNEL_TO_STEREO.md](CONVERT_MULTICHANNEL_TO_STEREO.md) |
+| Convert PNG to optimized JPEG | `convert-png-to-jpeg-optimized.sh` | [CONVERT_PNG_TO_JPEG_OPTIMIZED.md](CONVERT_PNG_TO_JPEG_OPTIMIZED.md) |
+| Create project structure | `create-project-structure.sh` | [CREATE_PROJECT_STRUCTURE.md](CREATE_PROJECT_STRUCTURE.md) |
+| Encode audio to ALAC | `encode-audio-alac.sh` | [ENCODE_AUDIO_ALAC.md](ENCODE_AUDIO_ALAC.md) |
+| Encode video to H.265 (CUDA) | `encode-video-h265.sh` | [ENCODE_VIDEO_H265.md](ENCODE_VIDEO_H265.md) |
+| Export frames (PNG, one every 2 s) | `export-focus-frames.sh` | [EXPORT_FOCUS_FRAMES.md](EXPORT_FOCUS_FRAMES.md) |
+| Extract audio to MP3 | `extract-audio-mp3.sh` | [EXTRACT_AUDIO_MP3.md](EXTRACT_AUDIO_MP3.md) |
+| Extract audio to PCM | `extract-audio-pcm.sh` | [EXTRACT_AUDIO_PCM.md](EXTRACT_AUDIO_PCM.md) |
+| Generate light video proxy | `generate-video-proxy.sh` | [GENERATE_VIDEO_PROXY.md](GENERATE_VIDEO_PROXY.md) |
+| Remove audio tracks | `remove-audio-tracks.sh` | [REMOVE_AUDIO_TRACKS.md](REMOVE_AUDIO_TRACKS.md) |
 
-## 🎥 Inspiration
-I learned about Service Menus by watching this excellent video:
+Each video action that works on several files uses GNU Parallel when it is installed.
 
-[![Service Menus KDE Plasma](https://img.youtube.com/vi/ictZRWJ-8e0/0.jpg)](https://youtu.be/ictZRWJ-8e0?si=OYD-he20ZMA8RpBI)
+## Installation
 
-**"Service Menus KDE Plasma"** – A complete tutorial that transformed my productivity!
-
-## 📦 Quick Installation
-```bash
- git clone https://github.com/eddiecsilva/plasma-productivity-menus
- cd plasma-productivity-menus
- cp * ~/.local/share/kio/servicemenus/
- cd ~/.local/share/kio/servicemenus/
- chmod +x *
- kbuildsycoca6 --noincremental
-```
-
-## 🛠️ Dependencies
-This project depends on `ffmpeg` to execute audio and video processing actions. Ensure `ffmpeg` is installed on your system.
-
-### Optional Dependencies
-
-Some scripts use parallel processing and require **GNU parallel**:
-- `generate-video-proxy-parallel.sh`
-- `encode-video-h265-parallel.desktop`
-- `encode-audio-alac-parallel.desktop`
-
-Install with: `sudo apt install parallel`
-
-### Hardware Requirements
-
-Scripts using CUDA acceleration (`encode-video-h265*`) require **NVIDIA hardware** with appropriate drivers to function correctly.
-
-## 📝 Notes
-
-**WARNING:** This project was developed using AI-assisted coding tools like **Opencode** to aid in development. This is a personal project, publicly shared without commercial use intent.
-
-This project has been tested exclusively on **Debian Linux 13** with **KDE Plasma 6.3**. It may not work correctly on other Linux distributions due to differences in environment configuration and KDE Plasma components.
-
-> **Note:** Translations are automatic and may contain errors.
-
-If you encounter issues on other distributions, feel free to open an issue in the repository.
-
-## ✅ Final File Types Generated by Scripts
-
-The following scripts generate specific file types based on their purpose:
-
-1. **extract-audio-pcm.sh** → `.wav` (audio in PCM format, 24-bit little-endian)
-2. **convert-multichannel-to-stereo.sh** → `.mp4` (video with mixed stereo audio, AAC audio codec)
-3. **generate-video-proxy-parallel.sh** → `.mp4` (video proxy in 1080p or original resolution, H.264 NVENC codec)
-4. **remove-audio-tracks.sh** → `.mp4` (video without audio, video and subtitle copy)
-5. **export-focus-frames.sh** → `.png` (sequential images every 2 seconds)
-
-All generated files are container formats with common FFmpeg codecs.
-
-6. **extract-audio-mp3.sh** → `.mp3` (audio in MP3 format, 320kbps)
+See the [main README](../../README.md#instalação).
