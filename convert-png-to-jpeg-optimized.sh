@@ -11,6 +11,7 @@ convert_image() {
   local output
 
   # Get the directory of the input file
+  local input_dir
   input_dir=$(dirname "$input")
   
   # Define the output directory
@@ -37,34 +38,23 @@ if [ $# -eq 0 ]; then
   exit 1
 fi
 
-# Process each input file
+# Process each input file once; exit non-zero if any failed
+fail=0
 for input in "$@"; do
   # Check if file exists
   if [ ! -f "$input" ]; then
     echo "Error: File does not exist: $input"
+    fail=1
     continue
   fi
-  
+
   # Convert the image
-  convert_image "$input"
-  if [ $? -eq 0 ]; then
-    echo "Successfully converted $input to ${input##*/}.jpg"
+  if convert_image "$input"; then
+    echo "Successfully converted $input"
   else
     echo "Failed to convert $input"
+    fail=1
   fi
 done
 
-# Exit with failure status if any conversion failed
-for input in "$@"; do
-  if [ ! -f "$input" ]; then
-    echo "Error: File does not exist: $input"
-    exit 1
-  fi
-  convert_image "$input"
-  if [ $? -ne 0 ]; then
-    exit 1
-  fi
-done
-
-# All conversions successful
-exit 0
+exit $fail
