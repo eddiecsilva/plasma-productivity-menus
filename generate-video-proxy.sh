@@ -34,11 +34,11 @@ for f in "$@"; do
     if [ "$width" -ge 3840 ] || [ "$height" -ge 2160 ]; then
         # Gerar proxy em 1080p para vídeos 4K ou maior
         echo "🔄 Gerando proxy leve (1080p): $base"
-        ffmpeg -hide_banner -hwaccel cuda -i "$f" -vf scale=1920:1080 -c:v h264_nvenc -preset fast -cq 28 -c:a alac -movflags +faststart "$dir/proxy/${name}-proxy.$ext"
+        ffmpeg -y -hide_banner -hwaccel cuda -i "$f" -vf scale=1920:1080 -c:v h264_nvenc -preset fast -cq 28 -c:a alac -movflags +faststart "$dir/proxy/${name}-proxy.$ext" || { echo "❌ ERRO: $f"; exit 1; }
     else
         # Gerar proxy em resolução original para vídeos menores que 4K
         echo "🔄 Gerando proxy leve (resolução original): $base"
-        ffmpeg -hide_banner -hwaccel cuda -i "$f" -c:v h264_nvenc -preset fast -cq 28 -c:a alac -movflags +faststart "$dir/proxy/${name}-proxy.$ext"
+        ffmpeg -y -hide_banner -hwaccel cuda -i "$f" -c:v h264_nvenc -preset fast -cq 28 -c:a alac -movflags +faststart "$dir/proxy/${name}-proxy.$ext" || { echo "❌ ERRO: $f"; exit 1; }
     fi
 
 

@@ -18,11 +18,11 @@ if [ "$n_audio" -le 1 ]; then
 fi
 
 # Processamento normal quando há múltiplas trilhas
-ffmpeg -i "$in" \
+ffmpeg -y -i "$in" \
   -filter_complex "amix=inputs=$n_audio:normalize=1,loudnorm=I=-16:TP=-1.5:LRA=11[aout]" \
   -map 0:v -map "[aout]" \
   -c:v copy -c:a aac -b:a 192k \
-  "$out"
+  "$out" || { kdialog --error "Falha ao gerar: $out"; exit 1; }
 
 kdialog --title "FFmpeg – Mixagem concluída" \
         --msgbox "Arquivo gerado com sucesso:\n$out"

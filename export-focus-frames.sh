@@ -15,13 +15,13 @@ for file in "$@"; do
     echo "Saída: $outdir"
     echo
 
-    ffmpeg -hide_banner \
+    ffmpeg -y -hide_banner \
         -stats \
         -i "$file" \
         -vf "fps=1/2,format=rgb24" \
         -fps_mode vfr \
         -compression_level 6 \
-        "$outdir/${name}_frame_%06d.png"\
+        "$outdir/${name}_frame_%06d.png" || { echo "❌ ERRO: $file"; continue; }
 
     
     echo
