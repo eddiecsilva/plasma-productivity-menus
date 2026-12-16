@@ -2,7 +2,7 @@
 Type=Service
 ServiceTypes=KonqPopupMenu/Plugin
 MimeType=image/png;
-Actions=convert_png
+Actions=ConvertToJPEG
 X-KDE-Submenu=Creator Toolkit
 Icon=applications-accessories
 
