@@ -2,11 +2,11 @@
 Type=Service
 ServiceTypes=KonqPopupMenu/Plugin
 MimeType=video/*
-Actions=encode_video_h265
+Actions=encode-video-h265
 X-KDE-Submenu=Creator Toolkit
 Icon=applications-accessories
 
-[Desktop Action encode_video_h265]
+[Desktop Action encode-video-h265]
 Name=Encode Video to H265 (CUDA)
 Name[pt_BR]=Codificar Vídeo para H265 (CUDA)
 Icon=video-x-generic

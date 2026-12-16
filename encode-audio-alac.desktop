@@ -2,11 +2,11 @@
 Type=Service
 ServiceTypes=KonqPopupMenu/Plugin
 MimeType=video/*
-Actions=encode_audio_alac
+Actions=encode-audio-alac
 X-KDE-Submenu=Creator Toolkit
 Icon=applications-accessories
 
-[Desktop Action encode_audio_alac]
+[Desktop Action encode-audio-alac]
 Name=Encode Audio to ALAC (Lossless)
 Name[pt_BR]=Codificar Áudio para ALAC (sem perdas)
 Icon=audio-x-generic

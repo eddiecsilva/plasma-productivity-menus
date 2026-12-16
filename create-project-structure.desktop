@@ -2,11 +2,11 @@
 Type=Service
 ServiceTypes=KonqPopupMenu/Plugin
 MimeType=inode/directory
-Actions=create_structure
+Actions=create-structure
 X-KDE-Submenu=Creator Toolkit
 Icon=applications-accessories
 
-[Desktop Action create_structure]
+[Desktop Action create-structure]
 Name=Create project folders (a-roll, b-roll, img, thumb, extras)
 Name[pt_BR]=Criar pastas de projeto (a-roll, b-roll, img, thumb, extras)
 Icon=folder-new

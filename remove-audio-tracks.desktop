@@ -2,12 +2,12 @@
 Type=Service
 ServiceTypes=KonqPopupMenu/Plugin
 MimeType=video/*
-Actions=remove_audio
+Actions=remove-audio
 X-KDE-Submenu=Creator Toolkit
 Icon=applications-accessories
 
 
-[Desktop Action remove_audio]
+[Desktop Action remove-audio]
 Name=Remove all audio tracks (video intact)
 Name[pt_BR]=Remover todas as trilhas de áudio (vídeo intacto)
 Icon=audio-volume-muted

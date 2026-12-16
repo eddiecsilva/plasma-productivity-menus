@@ -2,11 +2,11 @@
 Type=Service
 ServiceTypes=KonqPopupMenu/Plugin
 MimeType=video/*
-Actions=convert_stereo
+Actions=convert-stereo
 X-KDE-Submenu=Creator Toolkit
 Icon=applications-accessories
 
-[Desktop Action convert_stereo]
+[Desktop Action convert-stereo]
 Name=Mix multiple audio tracks into a single lossless track
 Name[pt_BR]=Unificar trilhas de áudio (FFmpeg)
 Icon=audio-volume-high
