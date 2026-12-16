@@ -173,7 +173,7 @@ No comando FFmpeg, `-hwaccel cuda` acelera a decodificação e `-c:v hevc_nvenc`
 
 - `*.sh`: lógica dos recursos.
 - `*.desktop`: integração com o menu do Dolphin.
-- `DOCS/`: documentação complementar.
+- `docs/`: documentação complementar.
 - `img/`: imagens do projeto.
 - `CHANGELOG.md`: histórico de alterações.
 - `LICENSE`: licença do projeto.
