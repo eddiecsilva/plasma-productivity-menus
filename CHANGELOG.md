@@ -1,3 +1,17 @@
+# v1.4.0 - 2026-12-16
+## Summary of Changes
+- Removed `*-parallel.sh` wrappers and their `.desktop` entries. `encode-video-h265.sh`, `encode-audio-alac.sh` and `generate-video-proxy.sh` now process several files in parallel (2 at a time) when GNU Parallel is installed.
+- Restored `generate-video-proxy.sh`, which the proxy menu depends on.
+- Fixed FFmpeg calls: added `-y` (overwrite) and stop with an error on failure instead of printing "Finalizado".
+- Fixed output file names in `encode-video-h265.sh` and `encode-audio-alac.sh` (kept the original extension).
+- Fixed `export-focus-frames.sh`, which exported no frames because of an invalid FFmpeg filter. Removed "focus" from the menu label and docs.
+- Fixed `remove-audio-tracks.sh`: `sem-audio/` is created next to each input file.
+- Fixed `convert-png-to-jpeg-optimized`: menu action did not match its section, and each file was converted twice.
+- Action identifiers in `.desktop` files no longer use `_`.
+- `extract-audio-mp3.sh` is now executable in git.
+- README and docs updated (`DOCS/` renamed to `docs/`).
+- Git history rewritten to remove `CLAUDE.md`, `AGENTS.md`, `CONTEXT.md`, `opencode.json`, `README-teste.md`, `README.pt-br.md` and `README.pt.md`.
+
 # v1.3.4 - 2026-09-27
 ## Summary of Changes
 - Renamed `README-teste.md` to `README.md`, removed old `README.md`.
